@@ -1,50 +1,72 @@
-<h1 align="center"><img width="100%" src="docs-cn/art/header.svg" alt="ComfyLiterals · 在画布上计算并传递数值参数"></h1>
+# ComfyLiterals
 
-<p align="center"><a href="#catalog"><img src="docs-cn/art/catalog.svg" alt="节点索引" width="144"></a>　<a href="#install"><img src="docs-cn/art/setup.svg" alt="安装指南" width="144"></a>　<a href="https://github.com/allenflux/comfyui-workflow-checks/blob/main/workflows/139-mixed-literal-product.json"><img src="docs-cn/art/example.svg" alt="示例工作流" width="144"></a></p>
+简体中文 · [English](README.en.md)
 
-把整数、浮点数、文本、Checkpoint 和 LoRA 名称放在画布上统一管理。用 Operation 对两个数值做运算，再把结果接到需要整数或浮点数的参数口。
+## 简介
 
-## 使用示例
+把整数、浮点数、文本、Checkpoint 和 LoRA 名称放在画布上统一管理。
 
-![输入两个数值 → 选择乘法运算 → 取整数结果 → 传给图像宽度参数](docs-cn/art/workflow.svg)
+**主要功能**
+
+- 在画布上定义整数、浮点数和文本常量
+- 同一运算同时输出整数和浮点数
+- 将基础模型与 LoRA 名称作为参数传递
+
+<a name="catalog"></a>
+
+[查看全部 7 个节点及接线图](docs-cn/nodes.md)
+
+## 示例
+
+<details>
+<summary>按倍数计算图像宽度</summary>
+
+把常用数值、文本和模型名放在画布上，供多个分支共用。计算图像宽度时，将原始宽度乘以缩放比例，再连接整数输出。
+
+相关节点　[Int](docs-cn/ports-01.md#node-4) · [Float](docs-cn/ports-01.md#node-3) · [Operation](docs-cn/ports-01.md#node-5)
+
+![按倍数计算图像宽度](docs-cn/art/workflow.svg)
+
+![Int 接线图](docs-cn/art/node-004.svg)
+
+</details>
+
+<details>
+<summary>整数与浮点数相乘</summary>
+
+用 `A*B` 将整数 `-7` 与浮点数 `2.25` 相乘，保留小数部分。
+
+示例节点　[Operation](docs-cn/ports-01.md#node-5)
+
+![整数与浮点数相乘](docs-cn/art/node-005.svg)
+
+</details>
+
+## ComfyUI 工作流
+
+[整数与浮点数相乘 · API JSON](https://github.com/allenflux/comfyui-workflow-checks/blob/main/workflows/139-mixed-literal-product.json)
+
+预览文本应包含 `-15.75`。
 
 <a name="install"></a>
 
-## 安装与定位
+## 安装
 
-接口参考版本 **1.0.3**　·　**7** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
-
-配置好对应的 Registry 后，执行以下命令。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+先安装 [ComfyUI](https://github.com/Comfy-Org/ComfyUI) 和 `comfy-cli`，将 CLI 指向提供此版本的 Registry。
 
 ```bash
 comfy node install comfyliterals-offline@1.0.3 --mode local --no-deps --exit-on-fail
 ```
 
-重启 ComfyUI 后，在画布上双击并搜索 **Checkpoint**。导入 API 工作流时，用下表中的 `class_type` 核对节点标识。
+`--no-deps` 会跳过依赖安装，运行时使用镜像和包中已有的依赖。重启 ComfyUI 后，双击画布搜索 `Operation`。
 
-<a name="catalog"></a>
+参考环境为 Linux x86_64、Python 3.12 和 ComfyUI 0.48.1。
 
-## 节点索引
+---
 
-点击节点名查看接线图。实线表示必填输入或输出，虚线表示可选输入。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
-
-| 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
-|:---|:---|---:|:---|
-| [Checkpoint](docs-cn/ports-01.md#node-1) | `Checkpoint` | 1 / 0 | `*` |
-| [Lora](docs-cn/ports-01.md#node-2) | `Lora` | 1 / 0 | `*` |
-| [Float](docs-cn/ports-01.md#node-3) | `Float` | 1 / 0 | `FLOAT` |
-| [Int](docs-cn/ports-01.md#node-4) | `Int` | 1 / 0 | `INT` |
-| [Operation](docs-cn/ports-01.md#node-5) | `Operation` | 3 / 4 | `INT` · `FLOAT` |
-| [String](docs-cn/ports-01.md#node-6) | `KepStringLiteral` | 1 / 0 | `STRING` |
-| [String](docs-cn/ports-01.md#node-7) | `String` | 1 / 0 | `STRING` |
-
-## 参考资料
-
-[打包说明](PACKAGING.md)　 / 　[原版说明](#original)
+[打包说明](PACKAGING.md)
 
 <a name="original"></a>
-
-## 原版说明
 
 <details>
 <summary>展开查看原有文档、来源与版本说明</summary>
